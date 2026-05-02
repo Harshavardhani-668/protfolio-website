@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seelam Harshi - Creative Designer & AI Innovator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Dancing+Script:wght@400;500;600;700&family=Kaushan+Script&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 10, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.9);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        
+        .nav-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #00ffff, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+            margin-left: 2rem;
+        }
+        
+        .nav-logo::before {
+            content: '';
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(0, 255, 255, 0.4) 30%, rgba(147, 51, 234, 0.6) 60%, rgba(236, 72, 153, 0.4) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #000;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.6),
+                0 0 40px rgba(147, 51, 234, 0.4),
+                0 0 60px rgba(236, 72, 153, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            animation: float 3s ease-in-out infinite, hologramGlow 2s ease-in-out infinite alternate;
+            transform-style: preserve-3d;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-logo::after {
+            content: 'H';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #000 0%, rgba(0, 0, 0, 0.8) 50%, #000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            z-index: 2;
+        }
+        
+        @keyframes hologramGlow {
+            0% { 
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 255, 0.6),
+                    0 0 40px rgba(147, 51, 234, 0.4),
+                    0 0 60px rgba(236, 72, 153, 0.3),
+                    inset 0 0 20px rgba(255, 255, 255, 0.2);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 30px rgba(0, 255, 255, 0.8),
+                    0 0 60px rgba(147, 51, 234, 0.6),
+                    0 0 90px rgba(236, 72, 153, 0.4),
+                    inset 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+        }
+        
+        @keyframes rotate3d {
+            0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+            25% { transform: rotateY(90deg) rotateX(15deg); }
+            50% { transform: rotateY(180deg) rotateX(0deg); }
+            75% { transform: rotateY(270deg) rotateX(-15deg); }
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            margin-right: 2rem;
+            margin-left: 3rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #00ffff, #ec4899);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #00ffff;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Animated Background */
+        .bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-premium {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Neon glow effects */
+        .neon-blue {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), 0 0 40px rgba(0, 255, 255, 0.2), 0 0 60px rgba(0, 255, 255, 0.1);
+        }
+        
+        .neon-purple {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.3), 0 0 40px rgba(147, 51, 234, 0.2), 0 0 60px rgba(147, 51, 234, 0.1);
+        }
+        
+        .neon-pink {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3), 0 0 40px rgba(236, 72, 153, 0.2), 0 0 60px rgba(236, 72, 153, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 7vw, 7rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ffff, #9333ea, #ec4899);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+        
+        .hero-name {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: #00ffff;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .hero-course {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #9333ea;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #00ffff, #9333ea);
+            color: #000;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #ec4899;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Section styling */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #00ffff, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* About Section */
+        .about-card {
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            transform: perspective(1000px) rotateX(5deg);
+            transition: all 0.3s ease;
+        }
+        
+        .about-card:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .profile-frame {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ffff, #9333ea, #ec4899);
+            padding: 5px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .profile-frame::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #00ffff, #9333ea, #ec4899);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.3;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #00ffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        /* Specializations */
+        .specializations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .spec-item {
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .spec-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.2);
+        }
+        
+        .spec-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .spec-item:hover::before {
+            left: 100%;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .project-card {
+            padding: 2rem;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(147, 51, 234, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-15px) rotateX(10deg) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.3);
+        }
+        
+        .project-mockup {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #00ffff;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-mockup::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            animation: hologram 4s infinite;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .tech-tag {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-tag:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+            perspective: 1200px;
+        }
+        
+        .skills-cube {
+            width: 350px;
+            height: 350px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 25s infinite linear;
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+        }
+        
+        .cube-face:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        .cube-face .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cube-face.front { 
+            transform: rotateY(0deg) translateZ(175px); 
+            background: rgba(0, 255, 255, 0.1); 
+        }
+        .cube-face.back { 
+            transform: rotateY(180deg) translateZ(175px); 
+            background: rgba(147, 51, 234, 0.1); 
+        }
+        .cube-face.right { 
+            transform: rotateY(90deg) translateZ(175px); 
+            background: rgba(236, 72, 153, 0.1); 
+        }
+        .cube-face.left { 
+            transform: rotateY(-90deg) translateZ(175px); 
+            background: rgba(34, 197, 94, 0.1); 
+        }
+        .cube-face.top { 
+            transform: rotateX(90deg) translateZ(175px); 
+            background: rgba(251, 191, 36, 0.1); 
+        }
+        .cube-face.bottom { 
+            transform: rotateX(-90deg) translateZ(175px); 
+            background: rgba(239, 68, 68, 0.1); 
+        }
+        
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, #00ffff, #9333ea, #ec4899);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        .timeline-item {
+            padding: 1rem 2rem;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12px;
+            background: linear-gradient(45deg, #00ffff, #ec4899);
+            border-radius: 50%;
+            top: 2rem;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+            animation: pulse 2s infinite;
+        }
+        
+        .timeline-item.left {
+            left: 0;
+        }
+        
+        .timeline-item.right {
+            left: 50%;
+        }
+        
+        .timeline-item.right::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+        
+        .timeline-date {
+            font-family: 'Orbitron', monospace;
+            color: #00ffff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Education Section */
+        .education-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            animation: shimmer 4s infinite;
+        }
+        
+        .degree-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.2rem;
+            color: #00ffff;
+            margin-bottom: 1rem;
+        }
+        
+        .college-name {
+            font-size: 1.5rem;
+            color: #ec4899;
+            margin-bottom: 0.5rem;
+        }
+        
+        .duration {
+            color: #9333ea;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            padding: 2rem;
+            border-radius: 25px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: all 0.6s ease;
+            height: 250px;
+        }
+        
+        .testimonial-card:hover {
+            transform: rotateY(180deg);
+        }
+        
+        .testimonial-front,
+        .testimonial-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .testimonial-back {
+            transform: rotateY(180deg);
+            background: rgba(147, 51, 234, 0.1);
+        }
+        
+        .testimonial-quote {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            color: #00ffff;
+            font-weight: 600;
+        }
+        
+        /* Resume Button */
+        .resume-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid #00ffff;
+            border-radius: 50px;
+            color: #00ffff;
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resume-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .resume-btn:hover::before {
+            left: 100%;
+        }
+        
+        .resume-btn:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Contact Section */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 4rem;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            backdrop-filter: blur(10px);
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .social-link {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .social-link:hover::before {
+            opacity: 1;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.15);
+        }
+        
+        /* Animations */
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes rotateCube {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        @keyframes hologram {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: flex;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .skills-cube {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .cube-face {
+                width: 250px;
+                height: 250px;
+                font-size: 1.2rem;
+            }
+            
+            .cube-face .skill-icon {
+                font-size: 2rem;
+            }
+            
+            .cube-face.front,
+            .cube-face.back { transform: rotateY(0deg) translateZ(125px); }
+            .cube-face.right { transform: rotateY(90deg) translateZ(125px); }
+            .cube-face.left { transform: rotateY(-90deg) translateZ(125px); }
+            .cube-face.top { transform: rotateX(90deg) translateZ(125px); }
+            .cube-face.bottom { transform: rotateX(-90deg) translateZ(125px); }
+            
+            /* Skills section responsive */
+            .section #skills > div {
+                grid-template-columns: 1fr !important;
+                gap: 3rem !important;
+            }
+            
+            .design-skills-grid {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            
+            .timeline::after {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 60px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 12px;
+            }
+            
+            .timeline-item.right {
+                left: 0%;
+            }
+            
+            .testimonial-card:hover {
+                transform: none;
+            }
+            
+            .testimonial-back {
+                position: relative;
+                transform: none;
+                margin-top: 1rem;
+            }
+            
+            .specializations {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Particle system */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .network-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            animation: networkPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes networkPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-widget {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(147, 51, 234, 0.2), rgba(236, 72, 153, 0.2));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.4),
+                0 0 60px rgba(147, 51, 234, 0.3),
+                0 0 90px rgba(236, 72, 153, 0.2);
+            animation: chatbotFloat 3s ease-in-out infinite, chatbotGlow 2s ease-in-out infinite alternate;
+        }
+        
+        .chatbot-widget::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: chatbotShimmer 3s infinite;
+        }
+        
+        .chatbot-character {
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.6));
+            animation: chatbotBlink 4s infinite;
+        }
+        
+        .chatbot-panel {
+            position: absolute;
+            bottom: 100px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95), rgba(20, 20, 30, 0.95));
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(0, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(20px) scale(0.9);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+        
+        .chatbot-panel.active {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .chatbot-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(147, 51, 234, 0.1));
+        }
+        
+        .chatbot-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ffff, #9333ea, #ec4899);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+            animation: avatarPulse 2s ease-in-out infinite;
+        }
+        
+        .chatbot-avatar::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #00ffff, #9333ea, #ec4899);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.3;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .chatbot-info h3 {
+            color: #00ffff;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .chatbot-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+        
+        .chatbot-messages {
+            height: 280px;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #00ffff, #ec4899);
+            border-radius: 3px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            position: relative;
+            animation: messageSlideIn 0.3s ease-out;
+        }
+        
+        .message.bot {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(147, 51, 234, 0.2));
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message.user {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(147, 51, 234, 0.2));
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-input input:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .chatbot-input input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .chatbot-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ffff, #ec4899);
+            border: none;
+            color: #000;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-send:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        .chatbot-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-close:hover {
+            background: rgba(236, 72, 153, 0.3);
+            border-color: #ec4899;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.8rem 1rem;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(147, 51, 234, 0.2));
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            border-bottom-left-radius: 5px;
+            align-self: flex-start;
+            max-width: 80px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ffff;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        /* Chatbot Animations */
+        @keyframes chatbotFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes chatbotGlow {
+            0% { 
+                box-shadow: 
+                    0 0 30px rgba(0, 255, 255, 0.4),
+                    0 0 60px rgba(147, 51, 234, 0.3),
+                    0 0 90px rgba(236, 72, 153, 0.2);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 40px rgba(0, 255, 255, 0.6),
+                    0 0 80px rgba(147, 51, 234, 0.4),
+                    0 0 120px rgba(236, 72, 153, 0.3);
+            }
+        }
+        
+        @keyframes chatbotShimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        @keyframes chatbotBlink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        
+        @keyframes avatarPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+        
+        /* Mobile responsiveness for chatbot */
+        @media (max-width: 768px) {
+            .chatbot-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .chatbot-widget {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .chatbot-character {
+                font-size: 2rem;
+            }
+            
+            .chatbot-panel {
+                width: 300px;
+                height: 400px;
+                right: -110px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Harshi</div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#graphic-design" class="nav-link">Graphic Design</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- Animated Background Canvas -->
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    
+    <!-- Particle System -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-name">SEELAM HARSHA VARDHANI</div>
+        <h1 class="hero-title">CREATIVE DESIGNER</h1>
+        <p class="hero-subtitle">Turning Ideas into Interactive Experiences</p>
+        <p class="hero-course">B.Tech CSE (AI & Data Science) • 1st Year</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+    </section> 
+
+
+   <!-- About Section -->
+<section class="section fade-in" id="about" 
+    style="background-image: url('background.png'); 
+           background-size: cover; 
+           background-position: center; 
+           background-repeat: no-repeat; 
+           padding: 3rem; 
+           color: white;">
+
+    <h2 class="section-title">About Me</h2>
+
+    <!-- Semi-transparent overlay box for text -->
+    <div style="background: rgba(0, 0, 0, 0.5); 
+                border-radius: 15px; 
+                padding: 2rem;">
+
+        <div class="about-content" style="display: flex; gap: 2rem; align-items: center;">
+            
+
+            <div>
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: #00ffff;">
+                    Creative Designer & AI Innovator
+                </h3>
+
+                <p style="line-height: 1.7; margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    I'm Seelam Harsha Vardhani, a Creative Designer and Developer blending technology with imagination. Currently pursuing B.Tech in CSE (AI & Data Science), I specialize in creating immersive digital experiences that bridge the gap between creativity and functionality.
+                </p>
+
+                <p style="line-height: 1.7; margin-bottom: 1.5rem; font-size: 1.1rem; color: #ec4899;">
+                    Along with web development and AI projects, I create visually impactful graphic designs — from posters to infographics — tailored for marketing, events, and branding.
+                </p>
+
+                <h4 style="color: #ec4899; margin-bottom: 1rem; font-size: 1.2rem;">Specializations:</h4>
+
+                <div class="specializations">
+                    <div class="spec-item">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🎨</div>
+                        <div>UI/UX Design</div>
+                        <small style="opacity: 0.7;">Figma, Adobe XD</small>
+                    </div>
+                    <div class="spec-item">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💻</div>
+                        <div>Web Development</div>
+                        <small style="opacity: 0.7;">HTML, CSS, JavaScript, Tailwind CSS, React basics</small>
+                    </div>
+                    <div class="spec-item">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🤖</div>
+                        <div>AI-Based Creative Projects</div>
+                        <small style="opacity: 0.7;">Creative AI implementations</small>
+                    </div>
+                    <div class="spec-item">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔧</div>
+                        <div>Full Stack Development Basics</div>
+                        <small style="opacity: 0.7;">Foundational skills</small>
+                    </div>
+                    <div class="spec-item">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📊</div>
+                        <div>Data Science Fundamentals</div>
+                        <small style="opacity: 0.7;">Python, Analytics basics</small>
+                    </div>
+                    <div class="spec-item">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🎨</div>
+                        <div>Graphic Design</div>
+                        <small style="opacity: 0.7;">Posters, infographics, invitations, resumes</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    
+    <!-- Projects Section -->
+    <section class="section fade-in" id="projects">
+        <h2 class="section-title">Projects</h2>
+        
+        <!-- Project Tabs -->
+        <div style="display: flex; justify-content: center; margin-bottom: 3rem; gap: 1rem;">
+            <button class="project-tab active" onclick="showProjects('all')" style="padding: 0.8rem 2rem; border: 2px solid #00ffff; background: rgba(0, 255, 255, 0.1); color: #00ffff; border-radius: 25px; font-family: 'Orbitron', monospace; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">All Projects</button>
+            <button class="project-tab" onclick="showProjects('tech')" style="padding: 0.8rem 2rem; border: 2px solid #9333ea; background: transparent; color: #9333ea; border-radius: 25px; font-family: 'Orbitron', monospace; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Tech Projects</button>
+            <button class="project-tab" onclick="showProjects('design')" style="padding: 0.8rem 2rem; border: 2px solid #ec4899; background: transparent; color: #ec4899; border-radius: 25px; font-family: 'Orbitron', monospace; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Design Projects</button>
+        </div>
+        
+        <div class="projects-grid" id="projects-container">
+            <div class="project-card glass-premium neon-purple tech-project">
+                <div class="project-mockup">🏫</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #9333ea;">College Website (VVIT)</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Comprehensive academic portal featuring student management, course registration, faculty dashboard, and interactive campus virtual tour with modern UI/UX design.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">React</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">Node.js</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">MongoDB</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">Tailwind CSS</span>
+                </div>
+                <button class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;" onclick="alert('Project details would open in modal')">View Project</button>
+            </div>
+            
+            <div class="project-card glass-premium neon-pink tech-project">
+                <div class="project-mockup">🍳</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #ec4899;">Whiskii AI Cooking Videos</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">AI-powered cooking character that creates personalized recipe videos with animated tutorials, voice synthesis, and ingredient recognition using computer vision.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">Python</span>
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">OpenCV</span>
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">TensorFlow</span>
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">After Effects</span>
+                </div>
+                <button class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;" onclick="alert('Project details would open in modal')">View Project</button>
+            </div>
+            
+            <div class="project-card glass-premium neon-blue tech-project">
+                <div class="project-mockup">🎬</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #00ffff;">Pawan Kalyan Documentary</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Cinematic documentary featuring AI-enhanced video editing, automated scene detection, intelligent color grading, and dynamic storytelling with motion graphics.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Premiere Pro</span>
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">AI Tools</span>
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Motion Graphics</span>
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Color Grading</span>
+                </div>
+                <button class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;" onclick="alert('Project details would open in modal')">View Project</button>
+            </div>
+            
+            <div class="project-card glass-premium neon-purple tech-project">
+                <div class="project-mockup">🧵</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #9333ea;">Varnika Mart</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Varnika Mart — my personal e-commerce project for handcrafted embroidery, featuring product customization, AR previews, and a secure, streamlined checkout.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">Figma</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">Prototyping</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">AR/VR</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">3D Modeling</span>
+                </div>
+                <a href="https://varnika.seelam.app" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;">Visit Project</a>
+            </div>
+            
+            <!-- Design Projects -->
+            <div class="project-card glass-premium neon-pink design-project" style="display: none;">
+                <div class="project-mockup">🎉</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #ec4899;">Ganesha Chaturthi 2025 Poster</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Vibrant celebration poster design featuring traditional elements, modern typography, and festive color schemes for community events and social media.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">Canva</span>
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">Typography</span>
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">Event Design</span>
+                </div>
+                 <a href="ganesha.jpg" target="_blank" class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;">
+        View Design
+    </a>
+            </div>
+            
+            <div class="project-card glass-premium neon-blue design-project" style="display: none;">
+                <div class="project-mockup">📚</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #00ffff;">School Stationery Sale Poster</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Eye-catching promotional poster for back-to-school sales featuring playful illustrations, clear pricing, and compelling call-to-action elements.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Promotional Design</span>
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Marketing</span>
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Illustration</span>
+                </div>
+                 <a href="bye.jpg" target="_blank" class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;">
+        View Design
+    </a>
+            </div>
+            
+            <div class="project-card glass-premium neon-purple design-project" style="display: none;">
+                <div class="project-mockup">🎂</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #9333ea;">Birthday Invitation Card</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Custom birthday invitation design with personalized themes, elegant typography, and interactive elements perfect for special celebrations.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">Custom Design</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">Invitations</span>
+                    <span class="tech-tag" style="background: rgba(147, 51, 234, 0.2);">Personal Branding</span>
+                </div>
+                <a href="invitation.jpg" target="_blank" class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;" >
+                    View Design
+                </a>
+            </div>
+            
+            <div class="project-card glass-premium neon-pink design-project" style="display: none;">
+                <div class="project-mockup">📊</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #ec4899;">Stationery Infographic</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Informative infographic showcasing product features, benefits, and usage statistics with clean data visualization and engaging graphics.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">Infographic</span>
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">Data Visualization</span>
+                    <span class="tech-tag" style="background: rgba(236, 72, 153, 0.2);">Information Design</span>
+                </div>
+                <a href="infographic.jpg" target="_blank" class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;" >
+                    View Design
+                </a>
+            </div>
+            
+            <div class="project-card glass-premium neon-blue design-project" style="display: none;">
+                <div class="project-mockup">📄</div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #00ffff;">Professional Resume Design</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1rem;">Modern resume template with clean layout, professional typography, and strategic use of color to highlight key achievements and skills.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Resume Design</span>
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Professional Layout</span>
+                    <span class="tech-tag" style="background: rgba(0, 255, 255, 0.2);">Career Branding</span>
+                </div>
+                <a href="resume.jpg" target="_blank" class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem;">
+                    View Design
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Graphic Design Showcase Section -->
+    <section class="section fade-in" id="graphic-design">
+        <h2 class="section-title">Graphic Design Works</h2>
+        <p style="text-align: center; font-size: 1.3rem; opacity: 0.9; margin-bottom: 1rem; color: #ec4899;">Creative posters, infographics, invitations, and resumes crafted with professional tools</p>
+        <p style="text-align: center; font-size: 1rem; opacity: 0.7; margin-bottom: 4rem;">Tailored designs for marketing, events, and branding needs</p>
+        
+        <div class="design-showcase-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="design-showcase-card glass-premium neon-pink" style="padding: 2rem; border-radius: 25px; transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; transform-style: preserve-3d;">
+                <div class="design-mockup" style="width: 100%; height: 280px; background: linear-gradient(135deg, #ec4899, #9333ea); border-radius: 15px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; border: 2px solid rgba(236, 72, 153, 0.3); position: relative; overflow: hidden;">
+                    🎉
+                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">Event Design</div>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #ec4899;">Ganesha Chaturthi 2025 Celebration</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1.5rem;">Vibrant festival poster with traditional elements, modern typography, and festive color schemes perfect for community events and social media promotion.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="ganesha.jpg" target="_blank" class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem; flex: 1;" >View Full Design</a>
+                </div>
+            </div>
+            
+            <div class="design-showcase-card glass-premium neon-blue" style="padding: 2rem; border-radius: 25px; transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; transform-style: preserve-3d;">
+                <div class="design-mockup" style="width: 100%; height: 280px; background: linear-gradient(135deg, #00ffff, #0ea5e9); border-radius: 15px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; border: 2px solid rgba(0, 255, 255, 0.3); position: relative; overflow: hidden;">
+                    📚
+                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">Promotional</div>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #00ffff;">School Stationery Sale Poster</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1.5rem;">Eye-catching back-to-school promotional design with playful illustrations, clear pricing information, and compelling call-to-action elements.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="bye.jpg" target="_blank"class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem; flex: 1;" >View Full Design</a>
+                </div>
+            </div>
+            
+            <div class="design-showcase-card glass-premium neon-purple" style="padding: 2rem; border-radius: 25px; transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; transform-style: preserve-3d;">
+                <div class="design-mockup" style="width: 100%; height: 280px; background: linear-gradient(135deg, #9333ea, #7c3aed); border-radius: 15px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; border: 2px solid rgba(147, 51, 234, 0.3); position: relative; overflow: hidden;">
+                    🎂
+                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">Custom</div>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #9333ea;">Birthday Invitation Card</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1.5rem;">Personalized birthday invitation with custom themes, elegant typography, and interactive elements perfect for memorable celebrations.</p>
+                <div style="display: flex; gap: 1rem;">
+                     <a href="invitation.jpg" target="_blank"class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem; flex: 1;" >View Full Design</a>
+                </div>
+            </div>
+            
+            <div class="design-showcase-card glass-premium neon-pink" style="padding: 2rem; border-radius: 25px; transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; transform-style: preserve-3d;">
+                <div class="design-mockup" style="width: 100%; height: 280px; background: linear-gradient(135deg, #ec4899, #be185d); border-radius: 15px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; border: 2px solid rgba(236, 72, 153, 0.3); position: relative; overflow: hidden;">
+                    📊
+                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">Infographic</div>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #ec4899;">Stationery Product Infographic</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1.5rem;">Informative design showcasing product features, benefits, and statistics with clean data visualization and engaging graphics.</p>
+                <div style="display: flex; gap: 1rem;">
+                     <a href="infographic.jpg" target="_blank"class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem; flex: 1;" >View Full Design</a>
+                </div>
+            </div>
+            
+            <div class="design-showcase-card glass-premium neon-blue" style="padding: 2rem; border-radius: 25px; transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; transform-style: preserve-3d;">
+                <div class="design-mockup" style="width: 100%; height: 280px; background: linear-gradient(135deg, #00ffff, #06b6d4); border-radius: 15px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; border: 2px solid rgba(0, 255, 255, 0.3); position: relative; overflow: hidden;">
+                    📄
+                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">Professional</div>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #00ffff;">Professional Resume Design</h3>                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1.5rem;">Modern resume template with clean layout, professional typography, and strategic color usage to highlight achievements and skills.</p>
+                <div style="display: flex; gap: 1rem;">
+    <!-- View Full Design -->
+    <a href="resume.jpg" target="_blank" style="display: inline-block; padding: 0.7rem 1.5rem; font-size: 0.9rem; flex: 1; border-radius: 8px; text-align: center; background: linear-gradient(90deg, #00ffff, #06b6d4); color: white; font-weight: 600; text-decoration: none; transition: all 0.3s ease;" 
+       onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 12px rgba(0, 255, 255, 0.6)';"
+       onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+       View Full Design
+    </a>
+
+    <!-- Download PDF -->
+    <a href="resume.pdf" download title="Download Resume" style="display: inline-block; padding: 0.7rem 1.5rem; font-size: 0.9rem; flex: 1; border-radius: 8px; text-align: center; background: linear-gradient(90deg, #ff9f43, #ff6f00); color: white; font-weight: 600; text-decoration: none; transition: all 0.3s ease;"
+       onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 12px rgba(255, 159, 67, 0.6)';"
+       onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+       📥 PDF
+    </a>
+</div>
+
+            </div>
+            
+            <div class="design-showcase-card glass-premium neon-purple" style="padding: 2rem; border-radius: 25px; transition: all 0.4s ease; cursor: pointer; position: relative; overflow: hidden; transform-style: preserve-3d;">
+                <div class="design-mockup" style="width: 100%; height: 280px; background: linear-gradient(135deg, #9333ea, #6366f1); border-radius: 15px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fff; border: 2px solid rgba(147, 51, 234, 0.3); position: relative; overflow: hidden;">
+                    ➕
+                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">More Coming</div>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 1rem; color: #9333ea;">Custom Design Projects</h3>
+                <p style="opacity: 0.8; line-height: 1.6; margin-bottom: 1.5rem;">Ready to create your unique design? From business cards to social media graphics, let's bring your vision to life with professional quality.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" style="padding: 0.7rem 1.5rem; font-size: 0.9rem; flex: 1;" onclick="document.querySelector('#contact').scrollIntoView({behavior: 'smooth'})">Start Your Project</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section class="section fade-in" id="skills">
+        <h2 class="section-title">Skills</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; align-items: center;">
+            <!-- Development & Tech Skills -->
+            <div style="text-align: center;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 3rem; color: #00ffff; font-family: 'Orbitron', monospace;">Development & Tech</h3>
+                <div class="skills-cube" style="width: 300px; height: 300px; margin: 2rem auto 0;">
+                    <div class="cube-face front">
+                        <div class="skill-icon">🌐</div>
+                        <div>HTML & CSS</div>
+                    </div>
+                    <div class="cube-face back">
+                        <div class="skill-icon">⚛️</div>
+                        <div>React & Tailwind</div>
+                    </div>
+                    <div class="cube-face right">
+                        <div class="skill-icon">📱</div>
+                        <div>JavaScript & Python</div>
+                    </div>
+                    <div class="cube-face left">
+                        <div class="skill-icon">🔧</div>
+                        <div>Git & GitHub</div>
+                    </div>
+                    <div class="cube-face top">
+                        <div class="skill-icon">🤖</div>
+                        <div>AI & ML Tools</div>
+                    </div>
+                    <div class="cube-face bottom">
+                        <div class="skill-icon">💾</div>
+                        <div>MongoDB & APIs</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Design Skills -->
+            <div style="text-align: center;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 2rem; color: #ec4899; font-family: 'Orbitron', monospace;">Design Skills</h3>
+                <div class="design-skills-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                    <div class="skill-card glass-premium neon-pink" style="padding: 1.5rem; border-radius: 20px; transition: all 0.3s ease; cursor: pointer;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎨</div>
+                        <div style="font-weight: 600; color: #ec4899;">Figma</div>
+                        <small style="opacity: 0.7;">UI/UX Design</small>
+                    </div>
+                    <div class="skill-card glass-premium neon-blue" style="padding: 1.5rem; border-radius: 20px; transition: all 0.3s ease; cursor: pointer;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✨</div>
+                        <div style="font-weight: 600; color: #00ffff;">Canva</div>
+                        <small style="opacity: 0.7;">Graphic Design</small>
+                    </div>
+                    <div class="skill-card glass-premium neon-purple" style="padding: 1.5rem; border-radius: 20px; transition: all 0.3s ease; cursor: pointer;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🖼️</div>
+                        <div style="font-weight: 600; color: #9333ea;">Adobe XD</div>
+                        <small style="opacity: 0.7;">Prototyping</small>
+                    </div>
+                    <div class="skill-card glass-premium neon-pink" style="padding: 1.5rem; border-radius: 20px; transition: all 0.3s ease; cursor: pointer;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📐</div>
+                        <div style="font-weight: 600; color: #ec4899;">Typography</div>
+                        <small style="opacity: 0.7;">Brand Design</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section class="section fade-in" id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-content glass-premium neon-blue">
+                    <div class="timeline-date">2025 – Present</div>
+                    <h3 style="color: #00ffff; margin-bottom: 0.5rem; font-size: 1.3rem;">AI & Data Science Learning Projects</h3>
+                    <p style="opacity: 0.8; line-height: 1.6;">Currently building beginner-to-intermediate projects in AI & Data Science, exploring creative implementations of technology including AI-powered visuals, interactive websites, and automation.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content glass-premium neon-pink">
+                    <div class="timeline-date">2025 – Present</div>
+                    <h3 style="color: #ec4899; margin-bottom: 0.5rem; font-size: 1.3rem;">Graphic Design Portfolio Development</h3>
+                    <p style="opacity: 0.8; line-height: 1.6;">Designing posters, infographics, invitations, and resumes for personal practice and small event use. Specializing in festival celebrations, promotional materials, and creative layouts with a modern touch.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content glass-premium neon-purple">
+                    <div class="timeline-date">2025 – Present</div>
+                    <h3 style="color: #9333ea; margin-bottom: 0.5rem; font-size: 1.3rem;">UI/UX & Web Design Practice Projects</h3>
+                    <p style="opacity: 0.8; line-height: 1.6;">Creating modern web interfaces, small interactive websites, and app UI concepts as part of personal skill development. Using Figma, Adobe XD, and HTML/CSS/JS to bring designs to life.</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-content glass-premium neon-pink">
+                    <div class="timeline-date">2024 – 2025</div>
+                    <h3 style="color: #ec4899; margin-bottom: 0.5rem; font-size: 1.3rem;">Creative College Participation</h3>
+                    <p style="opacity: 0.8; line-height: 1.6;">Active in college cultural and tech events, contributing to design work, poster creation, and event promotion materials. Engaged in teamwork and creative problem-solving activities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education Section -->
+    <section class="section fade-in" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-card glass-premium neon-blue">
+            <div class="degree-title">B.Tech – CSE (AI & Data Science)</div>
+            <div class="college-name">VVIT College</div>
+            <div class="duration">2025 – 2029 • 1st Year</div>
+            <p style="margin-top: 1.5rem; opacity: 0.8; line-height: 1.7; font-size: 1.1rem;">Specializing in Artificial Intelligence and Data Science with comprehensive focus on machine learning, deep learning, computer vision, natural language processing, and creative AI applications. Maintaining excellent academic performance while actively participating in research projects and tech innovation initiatives.</p>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="section fade-in" id="testimonials">
+        <h2 class="section-title">Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card glass-premium neon-blue">
+                <div class="testimonial-front">
+                    <div class="testimonial-quote">"Harshi's creative approach to problem-solving and technical expertise make her an exceptional developer and designer."</div>
+                    <div class="testimonial-author">– Dr. Sarah Johnson, Professor</div>
+                </div>
+                <div class="testimonial-back">
+                    <p style="opacity: 0.8; line-height: 1.6;">Harshi consistently delivers innovative solutions that blend creativity with technical excellence. Her AI projects showcase remarkable understanding of both technology and user experience design principles.</p>
+                </div>
+            </div>
+            <div class="testimonial-card glass-premium neon-purple">
+                <div class="testimonial-front">
+                    <div class="testimonial-quote">"Working with Harshi on our college website was an amazing experience. Her attention to detail is outstanding."</div>
+                    <div class="testimonial-author">– Alex Chen, Project Partner</div>
+                </div>
+                <div class="testimonial-back">
+                    <p style="opacity: 0.8; line-height: 1.6;">Harshi's ability to transform complex requirements into intuitive user interfaces is remarkable. She brings both technical skills and creative vision to every collaborative project.</p>
+                </div>
+            </div>
+            <div class="testimonial-card glass-premium neon-pink">
+                <div class="testimonial-front">
+                    <div class="testimonial-quote">"Harshi's graphic designs perfectly captured our event's spirit. The Ganesha Chaturthi poster was absolutely stunning!"</div>
+                    <div class="testimonial-author">– Priya Sharma, Event Organizer</div>
+                </div>
+                <div class="testimonial-back">
+                    <p style="opacity: 0.8; line-height: 1.6;">Harshi delivered our festival poster design with incredible attention to cultural details and modern aesthetics. The design received amazing feedback from our community and boosted event attendance significantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section fade-in" id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-form glass-premium neon-pink">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p style="font-size: 1.3rem; opacity: 0.9; margin-bottom: 0.5rem;">Let's create something amazing together!</p>
+                <p style="font-size: 1rem; opacity: 0.7;">Ready to turn your ideas into interactive experiences</p>
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="projectType" placeholder="Project Type (Web Design, AI Project, etc.)" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="5" placeholder="Tell me about your project idea..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.2rem;">Send Message</button>
+            </form>
+            
+            <div style="text-align: center; margin: 2rem 0;">
+                <p style="opacity: 0.7;">Email: <span style="color: #00ffff;">seelamharshi74@gmail.com</span></p>
+            </div>
+            
+            <div class="social-links" style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+    <a href="https://www.linkedin.com/in/harshi-seelam/" class="social-link glass-premium neon-blue" target="_blank" title="LinkedIn"
+       style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+        <i class="fab fa-linkedin-in" style="font-size: 1.5rem;"></i>
+    </a>
+    <a href="https://github.com/Harshavardhani-668" class="social-link glass-premium neon-purple" target="_blank" title="GitHub"
+       style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+        <i class="fab fa-github" style="font-size: 1.5rem;"></i>
+    </a>
+    <a href="https://instagram.com/harshi__creates" class="social-link glass-premium neon-pink" target="_blank" title="Instagram"
+       style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+        <i class="fab fa-instagram" style="font-size: 1.5rem;"></i>
+    </a>
+</div>
+ 
+        </div>
+    </section>
+    
+    <!-- Chatbot Widget -->
+    <div class="chatbot-container">
+        <div class="chatbot-widget" onclick="toggleChatbot()">
+            <div class="chatbot-character">🤖</div>
+        </div>
+        
+        <div class="chatbot-panel" id="chatbotPanel">
+            <div class="chatbot-close" onclick="toggleChatbot()">×</div>
+            
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">🤖</div>
+                <div class="chatbot-info">
+                    <h3>Harshi AI Assistant</h3>
+                    <p>Ask me about my projects & skills!</p>
+                </div>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    Hi! I'm Harshi's AI assistant! 👋 I can help you learn more about her projects, skills, and experience. What would you like to know?
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything..." onkeypress="handleChatbotEnter(event)">
+                <button class="chatbot-send" onclick="sendChatbotMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Three.js Background Animation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bgCanvas'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        
+        // Create floating geometric shapes
+        const geometries = [
+            new THREE.BoxGeometry(1, 1, 1),
+            new THREE.SphereGeometry(0.5, 8, 6),
+            new THREE.ConeGeometry(0.5, 1, 6),
+            new THREE.OctahedronGeometry(0.7)
+        ];
+        
+        const shapes = [];
+        for (let i = 0; i < 60; i++) {
+            const geometry = geometries[Math.floor(Math.random() * geometries.length)];
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0x00ffff, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.4
+            });
+            
+            const shape = new THREE.Mesh(geometry, material);
+            shape.position.x = (Math.random() - 0.5) * 120;
+            shape.position.y = (Math.random() - 0.5) * 120;
+            shape.position.z = (Math.random() - 0.5) * 120;
+            shape.rotation.x = Math.random() * Math.PI;
+            shape.rotation.y = Math.random() * Math.PI;
+            
+            // Random colors
+            const colors = [0x00ffff, 0x9333ea, 0xec4899, 0x22c55e, 0xfbbf24];
+            shape.material.color.setHex(colors[Math.floor(Math.random() * colors.length)]);
+            
+            scene.add(shape);
+            shapes.push(shape);
+        }
+        
+        camera.position.z = 50;
+        
+        // Mouse movement tracking
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotate shapes
+            shapes.forEach((shape, index) => {
+                shape.rotation.x += 0.005 + (index % 3) * 0.002;
+                shape.rotation.y += 0.005 + (index % 4) * 0.002;
+                
+                // Float animation
+                shape.position.y += Math.sin(Date.now() * 0.001 + index) * 0.02;
+                shape.position.x += Math.cos(Date.now() * 0.0008 + index) * 0.01;
+            });
+            
+            // Camera follows mouse with smooth interpolation
+            camera.position.x += (mouseX * 8 - camera.position.x) * 0.03;
+            camera.position.y += (mouseY * 8 - camera.position.y) * 0.03;
+            camera.lookAt(scene.position);
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+        
+        // Enhanced particle system
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            
+            // Create floating particles
+            for (let i = 0; i < 150; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                
+                // Random colors and sizes
+                const colors = ['#00ffff', '#9333ea', '#ec4899', '#22c55e', '#fbbf24'];
+                const sizes = ['2px', '3px', '4px'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.width = particle.style.height = sizes[Math.floor(Math.random() * sizes.length)];
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Create network lines
+            for (let i = 0; i < 20; i++) {
+                const line = document.createElement('div');
+                line.className = 'network-line';
+                line.style.left = Math.random() * 100 + '%';
+                line.style.top = Math.random() * 100 + '%';
+                line.style.width = (Math.random() * 200 + 100) + 'px';
+                line.style.transform = `rotate(${Math.random() * 360}deg)`;
+                line.style.animationDelay = Math.random() * 3 + 's';
+                
+                particlesContainer.appendChild(line);
+            }
+        }
+        createParticles();
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Enhanced scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Enhanced 3D tilt effect on cards
+        document.querySelectorAll('.project-card, .about-card, .testimonial-card, .education-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 8;
+                const rotateY = (centerX - x) / 8;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(15px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            });
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Project tabs functionality
+        function showProjects(type) {
+            const allProjects = document.querySelectorAll('.project-card');
+            const tabs = document.querySelectorAll('.project-tab');
+            
+            // Reset tab styles
+            tabs.forEach(tab => {
+                tab.style.background = 'transparent';
+                tab.style.color = tab.style.borderColor;
+            });
+            
+            // Set active tab
+            const activeTab = event.target;
+            activeTab.style.background = `rgba(${activeTab.style.borderColor === 'rgb(0, 255, 255)' ? '0, 255, 255' : activeTab.style.borderColor === 'rgb(147, 51, 234)' ? '147, 51, 234' : '236, 72, 153'}, 0.1)`;
+            
+            // Show/hide projects
+            allProjects.forEach(project => {
+                if (type === 'all') {
+                    project.style.display = 'block';
+                } else if (type === 'tech' && project.classList.contains('tech-project')) {
+                    project.style.display = 'block';
+                } else if (type === 'design' && project.classList.contains('design-project')) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        }
+        
+        // Enhanced hover effects for design showcase cards
+        document.querySelectorAll('.design-showcase-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            });
+        });
+        
+        // Skill card hover effects
+        document.querySelectorAll('.skill-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.05)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px) scale(1)';
+            });
+        });
+        
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your interest! This is a demo form. In a real implementation, this would send your message to Seelam Harshi.');
+        });
+        
+        // Responsive canvas
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // Loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+            
+            // Add entrance animations
+            setTimeout(() => {
+                document.querySelector('.hero-title').style.animation = 'fadeInUp 1s ease-out forwards';
+            }, 500);
+        });
+        
+        // Interactive cursor effect
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.cursor');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'cursor';
+                newCursor.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: radial-gradient(circle, rgba(0, 255, 255, 0.3), transparent);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    transition: transform 0.1s ease;
+                `;
+                document.body.appendChild(newCursor);
+            }
+            
+            const cursorElement = document.querySelector('.cursor');
+            cursorElement.style.left = e.clientX - 10 + 'px';
+            cursorElement.style.top = e.clientY - 10 + 'px';
+        });
+        
+        // Chatbot functionality
+        let chatbotOpen = false;
+        
+        function toggleChatbot() {
+            const panel = document.getElementById('chatbotPanel');
+            chatbotOpen = !chatbotOpen;
+            
+            if (chatbotOpen) {
+                panel.classList.add('active');
+                document.getElementById('chatbotInput').focus();
+            } else {
+                panel.classList.remove('active');
+            }
+        }
+        
+        function handleChatbotEnter(event) {
+            if (event.key === 'Enter') {
+                sendChatbotMessage();
+            }
+        }
+        
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatbotMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Generate bot response after delay
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = generateChatbotResponse(message);
+                addChatbotMessage(response, 'bot');
+            }, 1500);
+        }
+        
+        function addChatbotMessage(message, sender) {
+            const messagesContainer = document.getElementById('chatbotMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = message;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatbotMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+        
+        function generateChatbotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Project-related responses
+            if (lowerMessage.includes('project') || lowerMessage.includes('work')) {
+                return "Harshi has worked on amazing projects! 🚀 Her VVIT College Website features student management and virtual tours. The Whiskii AI Cooking Videos use computer vision for recipe recognition. She's also created an Embroidery E-commerce platform with AR try-on features!";
+            }
+            
+            // Skills-related responses
+            if (lowerMessage.includes('skill') || lowerMessage.includes('technology') || lowerMessage.includes('tech')) {
+                return "Harshi is skilled in UI/UX Design (Figma, Adobe XD), Web Development (HTML, CSS, JavaScript, React, Tailwind CSS), AI & Data Science, and Graphic Design! 💻 She creates everything from interactive websites to stunning posters and infographics.";
+            }
+            
+            // Design-related responses
+            if (lowerMessage.includes('design') || lowerMessage.includes('graphic') || lowerMessage.includes('poster')) {
+                return "Harshi creates beautiful graphic designs! 🎨 She's designed Ganesha Chaturthi celebration posters, school stationery sale promotions, birthday invitations, professional resumes, and informative infographics. Her designs blend traditional elements with modern aesthetics!";
+            }
+            
+            // Education-related responses
+            if (lowerMessage.includes('education') || lowerMessage.includes('college') || lowerMessage.includes('study')) {
+                return "Harshi is currently a 1st year B.Tech student in CSE (AI & Data Science) at VVIT College! 🎓 She's specializing in AI, machine learning, computer vision, and creative AI applications while maintaining excellent academic performance.";
+            }
+            
+            // Experience-related responses
+            if (lowerMessage.includes('experience') || lowerMessage.includes('work')) {
+                return "As a 1st year student, Harshi is actively building her portfolio! 📈 She's working on AI & Data Science learning projects, developing her graphic design skills, creating UI/UX practice projects, and participating in college cultural and tech events.";
+            }
+            
+            // Contact-related responses
+            if (lowerMessage.includes('contact') || lowerMessage.includes('reach') || lowerMessage.includes('hire')) {
+                return "You can reach out to Harshi through the contact form on this website! 📧 She's always excited to discuss new projects, collaborations, or opportunities in web development, AI, and graphic design.";
+            }
+            
+            // AI-related responses
+            if (lowerMessage.includes('ai') || lowerMessage.includes('artificial intelligence') || lowerMessage.includes('machine learning')) {
+                return "Harshi is passionate about AI! 🤖 She's working on creative AI implementations, including AI-powered visuals, automated video editing, and intelligent design tools. Her Whiskii project combines AI with cooking through computer vision and voice synthesis!";
+            }
+            
+            // Greeting responses
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return "Hello! 👋 I'm here to help you learn about Harshi's amazing work! You can ask me about her projects, skills, education, or anything else you'd like to know!";
+            }
+            
+            // Default responses
+            const defaultResponses = [
+                "That's a great question! 🤔 Harshi is a creative designer and AI innovator who loves turning ideas into interactive experiences. What specific aspect would you like to know more about?",
+                "Harshi combines creativity with technology beautifully! ✨ She works on web development, AI projects, and graphic design. Is there a particular area you're most interested in?",
+                "I'd love to help you learn more about Harshi! 🌟 She's skilled in UI/UX design, web development, AI, and graphic design. What would you like to explore?",
+                "Harshi is always working on exciting projects! 🚀 From AI-powered applications to stunning visual designs, she brings creativity to everything. What catches your interest most?"
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96d706fd14329a78',t:'MTc1NDkwNzkwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const projectType = document.getElementById('projectType').value;
+            const message = document.getElementById('message').value;
+
+            const mailtoLink = `mailto:seelamharshi74@gmail.com?subject=${encodeURIComponent('Project Inquiry: ' + projectType)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
+
+            window.location.href = mailtoLink;
+        });
+    </script>
+</body>
+</html>
+
+
